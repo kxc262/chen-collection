@@ -8,7 +8,7 @@ Business site for The Chen Collection LLC, Kevin Chen's travel advisory business
 - Run `npm run build` before every push and fix anything it reports.
 - Push the branch and open a pull request with `gh pr create`. Never push to main and never merge a pull request. Kevin merges from the GitHub app.
 - Once Cloudflare is connected, it comments a preview URL on each pull request. Check with `gh pr view --comments` and put the URL in your final message. The first pull request will not have one.
-- Every pull request description lists what changed and every placeholder still on the site.
+- Every pull request description lists what changed and every answer in `src/content.js` that is still blank.
 - No secrets, API keys, or client information in the repo. Client details also stay out of these sessions.
 - Ask before adding any third-party service, script, font CDN, analytics, or form backend.
 - Do not change git config, git hooks, or anything under `~/.claude`.
@@ -37,8 +37,9 @@ The approved homepage is the airport signs design in `design/home.html`. Build f
 ## Content
 
 - The six tiles are Cruise, Flight, Hotel, Rental car, Airport ride, and Group trip. Do not add resorts or all-inclusives.
-- Keep bracketed text such as [response time] and [your fee, or none] as visible placeholders. Do not invent fees, response times, or disclosures.
-- The footer needs the Legato affiliation and seller-of-travel disclosures. Leave the placeholder until Kevin supplies the wording.
+- No visitor should ever see square brackets. Kevin's answers live in `src/content.js`, with `null` for anything missing. When a value is `null`, leave out the sentence, row, or section that needs it, and do not write a substitute. `npm run build` fails if a page shows square brackets.
+- Do not invent fees, response times, or disclosures.
+- The footer states the Legato affiliation and seller-of-travel disclosures. Legato has not approved the wording yet.
 - The Send button opens an email to kevin@thechencollection.com with the answers filled in, as the reference does. Do not replace it with a form service or a Worker until Kevin decides on one.
 - Keep this site about the travel business only.
 

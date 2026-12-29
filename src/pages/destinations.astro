@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Closing from '../components/Closing.astro';
+import { offers, destination } from '../destinations.js';
+const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Layout
+  title="Destinations - The Chen Collection"
+  description={`The Southern Caribbean by ship, island by island${offers.length ? ', plus offers that are open now' : ''}.`}
+>
+  <PageTitle title={destination.name}>{destination.intro}</PageTitle>
+  <section class="board">
+    <div class="wrap">
+      <ul class="ports">
+        {destination.places.map(({ name, text }) => (
+          <li><h2>{name}</h2><p>{text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="info">
+    <div class="wrap stack">
+      <h2>Before you pick dates</h2>
+      <dl class="rows">
+        {destination.facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        {destination.note && <div><dt>From my trip</dt><dd>{destination.note}</dd></div>}
+      </dl>
+    </div>
+  </section>
+  {offers.length > 0 && (
+    <section class="sample" id="offers">
+      <div class="wrap stack">
+        <div>
+          <h2>Open offers</h2>
+          <p class="lead">Prices are totals with taxes and mandatory fees. They can change before you book, so I confirm the price first.</p>
+        </div>
+        <ul class="offers">
+          {offers.map((o) => (
+            <li data-ends={o.ends}>
+              <h3>{o.title}</h3>
+              <p>{o.supplier}</p>
+              <p>{o.detail}</p>
+              <p class="price">{o.price}</p>
+              {o.ends && <p>Book by {day(o.ends)}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+  <Closing />
+  <script>
+    import '../scripts/offers.js';
+  </script>
+</Layout>

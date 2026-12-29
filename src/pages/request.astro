@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { services } from '../services.js';
+import { email } from '../site.js';
+import { responseTime } from '../content.js';
+const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming,Outside the United States'.split(',');
+const budgets = ['Not sure yet', 'Under $2,000', '$2,000 to $5,000', '$5,000 to $10,000', 'Over $10,000'];
+---
+<Layout
+  title="Request a trip or ask a question - The Chen Collection"
+  description="Tell Kevin Chen about a trip or ask a question. Only your name and email are required."
+>
+  <PageTitle title="Tell me about it">Only your name and email are required. Fill in what you know and skip the rest.</PageTitle>
+  <section class="info">
+    <div class="wrap">
+      <form id="request" class="request" action={`mailto:${email}`} method="post" enctype="text/plain">
+        <fieldset>
+          <legend><span class="gate" aria-hidden="true"></span>What do you need?</legend>
+          <div class="chips">
+            {services.map(({ label, phrase, icon }) => (
+              <label class="chip">
+                <input type="checkbox" name="need" value={label} data-phrase={phrase} />
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+                <span>{label}</span>
+              </label>
+            ))}
+            <label class="chip">
+              <input type="checkbox" name="need" value="Question" />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 1 1 6 3.500c-1.300.800-2 1.500-2 3M12 19.500h.01" /></svg>
+              <span>I have a question</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="trip">
+          <legend><span class="gate" aria-hidden="true"></span>The trip</legend>
+          <div class="grid">
+            <div class="field half"><label for="r-from">Leaving from</label><input id="r-from" name="from" type="text" placeholder="City or airport" /></div>
+            <div class="field half"><label for="r-where">Going to</label><input id="r-where" name="where" type="text" placeholder="A place or a rough idea" /></div>
+            <div class="field"><label for="r-start">First day</label><input id="r-start" name="start" type="date" /></div>
+            <div class="field"><label for="r-end">Last day</label><input id="r-end" name="end" type="date" /></div>
+            <div class="field half">
+              <label for="r-flex">Can the dates move?</label>
+              <select id="r-flex" name="flex">
+                <option value="">Choose one</option>
+                <option>No, these are fixed</option>
+                <option>Yes, by a few days</option>
+                <option>Yes, by weeks or months</option>
+                <option>I have not picked dates</option>
+              </select>
+            </div>
+            <div class="field"><label for="r-adults">Adults</label><input id="r-adults" name="adults" type="number" min="0" max="99" inputmode="numeric" /></div>
+            <div class="field"><label for="r-kids">Children</label><input id="r-kids" name="kids" type="number" min="0" max="99" inputmode="numeric" /></div>
+            <div class="field half">
+              <label for="r-budget">Budget for everyone</label>
+              <select id="r-budget" name="budget">
+                <option value="">Choose one</option>
+                {budgets.map((b) => <option>{b}</option>)}
+              </select>
+            </div>
+            <div class="field half" id="ages"><label for="r-ages">Ages of the children on the travel dates</label><input id="r-ages" name="ages" type="text" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="gate" aria-hidden="true"></span>You</legend>
+          <div class="grid">
+            <div class="field half"><label for="r-name">Name (required)</label><input id="r-name" name="name" type="text" autocomplete="name" required /></div>
+            <div class="field half"><label for="r-email">Email (required)</label><input id="r-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field half">
+              <label for="r-state">State you live in</label>
+              <select id="r-state" name="state" autocomplete="address-level1">
+                <option value="">Choose one</option>
+                {states.map((s) => <option>{s}</option>)}
+              </select>
+            </div>
+            <div class="field half"><label for="r-ref">Who sent you?</label><input id="r-ref" name="referrer" type="text" /></div>
+            <div class="field full"><label for="r-notes">Your question, or anything else I should know</label><textarea id="r-notes" name="notes" rows="5"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="panel">
+          <p class="sentence" id="sentence" aria-live="polite">I am not sure yet. Help me figure it out.</p>
+          <div class="send">
+            <button type="submit">Send to Kevin</button>
+            <p>This opens an email with your answers filled in. {responseTime && `I reply within ${responseTime}. `}If nothing opens, write to <!--email_off--><a href={`mailto:${email}`}>{email}</a><!--/email_off-->. Leave out passport and card numbers.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <script>
+    import '../scripts/request.js';
+  </script>
+</Layout>

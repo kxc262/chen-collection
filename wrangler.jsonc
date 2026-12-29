@@ -3,6 +3,9 @@
   "name": "chen-collection",
   "compatibility_date": "2026-12-29",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // `wrangler preview` fails without this block, even when it is empty.
+  "previews": {}
 }

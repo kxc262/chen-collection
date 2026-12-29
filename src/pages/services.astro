@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Closing from '../components/Closing.astro';
+import { services } from '../services.js';
+---
+<Layout
+  title="Services - The Chen Collection"
+  description="What I handle and what I need from you for cruises, flights, hotels, rental cars, airport rides, and group trips."
+>
+  <PageTitle title="What I book">Pick one or combine them. I keep the dates and times working together.</PageTitle>
+  <section class="board">
+    <div class="wrap">
+      <ul>
+        {services.map(({ label, icon, handle, need }) => (
+          <li>
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>{label}</h2>
+            <div><h3>What I do</h3><p>{handle}</p></div>
+            <div><h3>What I need from you</h3><p>{need}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Closing />
+</Layout>

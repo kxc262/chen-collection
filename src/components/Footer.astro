@@ -1,6 +1,20 @@
+---
+import { email } from '../site.js';
+// The email_off comments stop Cloudflare from replacing the address with one
+// that needs JavaScript to read.
+---
 <footer class="bar">
   <div class="wrap">
-    <p>The Chen Collection LLC</p>
-    <p>[Legato affiliation and seller-of-travel disclosures]</p>
+    <div class="foot-row">
+      <p>The Chen Collection LLC</p>
+      <p><!--email_off--><a href={`mailto:${email}`}>{email}</a><!--/email_off--></p>
+      <p><a href="/privacy/">Privacy</a></p>
+    </div>
+    <p class="legal">
+      The Chen Collection LLC is an independent affiliate of Legato and acts on its behalf.
+      Legato, 1175 Kelly Johnson Blvd, Colorado Springs, CO 80920, 719-413-4070.
+      Seller of travel registrations: California 2130335-70, Florida ST41147, Washington 604118560, Hawaii TAR-7575-0.
+      Registration as a seller of travel does not constitute approval by the State of California.
+    </p>
   </div>
 </footer>

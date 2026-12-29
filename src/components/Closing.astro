@@ -1,0 +1,11 @@
+---
+const { href = '/request/', label = 'Tell me about the trip' } = Astro.props;
+---
+<section class="closing">
+  <div class="wrap">
+    <a href={href}>
+      <span>{label}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+    </a>
+  </div>
+</section>

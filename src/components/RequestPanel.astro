@@ -1,48 +1,7 @@
----
-import { email } from '../site.js';
----
-<div class="panel">
+<div class="panel start">
   <p class="sentence" id="sentence" aria-live="polite">I am not sure yet. Help me figure it out.</p>
-  <div class="fields">
-    <div class="field">
-      <label for="g-where">Going to</label>
-      <input id="g-where" name="where" type="text" placeholder="Somewhere warm" />
-    </div>
-    <div class="field">
-      <label for="g-when">Dates or month</label>
-      <input id="g-when" name="when" type="text" />
-    </div>
-    <div class="field">
-      <label for="g-n">Number of people</label>
-      <input id="g-n" name="people" type="number" min="1" />
-    </div>
-    <div class="field">
-      <label for="g-budget">Budget (optional)</label>
-      <input id="g-budget" name="budget" type="text" />
-    </div>
-    <div class="field">
-      <label for="g-state">State you live in</label>
-      <input id="g-state" name="state" type="text" autocomplete="address-level1" />
-    </div>
-    <div class="field">
-      <label for="g-ref">Who sent you?</label>
-      <input id="g-ref" name="referrer" type="text" />
-    </div>
-    <div class="field">
-      <label for="g-name">Your name</label>
-      <input id="g-name" name="name" type="text" autocomplete="name" required />
-    </div>
-    <div class="field">
-      <label for="g-email">Email</label>
-      <input id="g-email" name="email" type="email" autocomplete="email" required />
-    </div>
-  </div>
-  <div class="send">
-    <button type="submit">Send to Kevin</button>
-    <p>This opens an email with your answers filled in. I reply within [response time]. If nothing opens, write to <!--email_off--><a href={`mailto:${email}`}>{email}</a><!--/email_off-->.</p>
-  </div>
+  <button type="submit">Start a request</button>
 </div>
-
 <script>
-  import '../scripts/request.js';
+  import '../scripts/home.js';
 </script>

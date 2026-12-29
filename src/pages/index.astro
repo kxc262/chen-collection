@@ -5,7 +5,7 @@ import Tiles from '../components/Tiles.astro';
 import RequestPanel from '../components/RequestPanel.astro';
 import SampleQuote from '../components/SampleQuote.astro';
 import Steps from '../components/Steps.astro';
-import { email } from '../site.js';
+import Teaser from '../components/Teaser.astro';
 ---
 <Layout
   title="The Chen Collection - Kevin Chen books trips"
@@ -13,11 +13,12 @@ import { email } from '../site.js';
 >
   <div class="wrap ask">
     <Question />
-    <form id="request" action={`mailto:${email}`} method="post" enctype="text/plain">
+    <form id="start" action="/request/" method="get">
       <Tiles />
       <RequestPanel />
     </form>
   </div>
   <Steps />
   <SampleQuote />
+  <Teaser />
 </Layout>

@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Closing from '../components/Closing.astro';
+const drops = [
+  ['Cruise', 'Many cruise lines will lower the price before final payment. Some sales are excluded. After final payment, you may be offered an upgrade instead.'],
+  ['Hotel', 'If your rate is refundable, I can book the lower one and cancel the first. A prepaid rate usually cannot change.'],
+  ['Rental car', 'A pay-later booking can usually be replaced with a cheaper one.'],
+  ['Flight', 'It depends on the airline and the fare. Savings often come back as airline credit, and basic economy usually does not qualify.'],
+];
+---
+<Layout
+  title="Cost - The Chen Collection"
+  description="I do not charge a planning fee. How I am paid, what your quote includes, and what I do when a price drops."
+>
+  <PageTitle title="No planning fee">You pay for the trip. You do not pay me.</PageTitle>
+  <section class="info">
+    <div class="wrap two">
+      <div>
+        <h2>How I am paid</h2>
+        <p>The cruise line, hotel, or other supplier pays a commission after you book, and I receive part of it through my host agency, Legato.</p>
+        <p>Some suppliers pay more than others. If that could affect my recommendation, I will tell you.</p>
+      </div>
+      <div>
+        <h2>What every quote lists</h2>
+        <ul class="plain">
+          <li>The total price, with taxes and mandatory fees</li>
+          <li>Likely extras, such as gratuities, bags, seats, parking, and Wi-Fi</li>
+          <li>The deposit, the final payment date, and the cancellation penalties</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sample">
+    <div class="wrap stack">
+      <div>
+        <h2>If the price drops</h2>
+        <p class="lead">I check prices until your final payment or cancellation deadline. If the price drops and the rules allow it, I request the lower price or rebook you. I cannot catch every drop, so send me anything you find.</p>
+      </div>
+      <dl class="rows">
+        {drops.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+  <Closing />
+</Layout>

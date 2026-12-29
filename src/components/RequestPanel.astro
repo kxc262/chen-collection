@@ -1,3 +1,6 @@
+---
+import { email } from '../site.js';
+---
 <div class="panel">
   <p class="sentence" id="sentence" aria-live="polite">I am not sure yet. Help me figure it out.</p>
   <div class="fields">
@@ -14,6 +17,14 @@
       <input id="g-n" name="people" type="number" min="1" />
     </div>
     <div class="field">
+      <label for="g-budget">Budget (optional)</label>
+      <input id="g-budget" name="budget" type="text" />
+    </div>
+    <div class="field">
+      <label for="g-state">State you live in</label>
+      <input id="g-state" name="state" type="text" autocomplete="address-level1" />
+    </div>
+    <div class="field">
       <label for="g-ref">Who sent you?</label>
       <input id="g-ref" name="referrer" type="text" />
     </div>
@@ -28,7 +39,7 @@
   </div>
   <div class="send">
     <button type="submit">Send to Kevin</button>
-    <p>This opens an email with your answers filled in. I reply within [response time].</p>
+    <p>This opens an email with your answers filled in. I reply within [response time]. If nothing opens, write to <!--email_off--><a href={`mailto:${email}`}>{email}</a><!--/email_off-->.</p>
   </div>
 </div>
 

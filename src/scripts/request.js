@@ -29,6 +29,8 @@ form.addEventListener('submit', (event) => {
     `Going to: ${answer('where')}`,
     `Dates or month: ${answer('when')}`,
     `Number of people: ${answer('people')}`,
+    `Budget: ${answer('budget')}`,
+    `State I live in: ${answer('state')}`,
     `Who sent me: ${answer('referrer')}`,
     `Name: ${answer('name')}`,
     `Email: ${answer('email')}`,

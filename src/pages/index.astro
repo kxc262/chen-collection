@@ -1,27 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
 import Question from '../components/Question.astro';
 import Tiles from '../components/Tiles.astro';
 import RequestPanel from '../components/RequestPanel.astro';
-import Info from '../components/Info.astro';
-import Footer from '../components/Footer.astro';
+import SampleQuote from '../components/SampleQuote.astro';
+import Steps from '../components/Steps.astro';
 import { email } from '../site.js';
 ---
 <Layout
   title="The Chen Collection - Kevin Chen books trips"
   description="I am Kevin Chen. I book cruises, flights, hotels, rental cars, airport rides, and group trips for friends, family, and the people they send me."
 >
-  <Header />
-  <main>
-    <div class="wrap ask">
-      <Question />
-      <form id="request" action={`mailto:${email}`} method="post" enctype="text/plain">
-        <Tiles />
-        <RequestPanel />
-      </form>
-    </div>
-    <Info />
-  </main>
-  <Footer />
+  <div class="wrap ask">
+    <Question />
+    <form id="request" action={`mailto:${email}`} method="post" enctype="text/plain">
+      <Tiles />
+      <RequestPanel />
+    </form>
+  </div>
+  <Steps />
+  <SampleQuote />
 </Layout>

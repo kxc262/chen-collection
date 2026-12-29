@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+const parts = [
+  ['The form', 'The form opens a draft in your own email app. Nothing reaches me until you send it, and this website does not keep a copy.'],
+  ['This website', 'It has no ads, analytics, or tracking cookies that I added. Cloudflare hosts it and handles the technical details of each visit, such as your IP address.'],
+  ['Who sees your details', 'I share what a booking needs with Legato and the suppliers you choose. I do not sell your information.'],
+  ['Passport and card numbers', 'Do not email them. I will tell you where to enter them when it is time to book.'],
+  ['How long I keep things', '[How long you keep client emails and trip details, and how someone asks you to delete them.]'],
+];
+---
+<Layout
+  title="Privacy - The Chen Collection"
+  description="What this website collects, who sees your trip details, and what to leave out of an email."
+>
+  <PageTitle title="Privacy">What happens to the details you send me.</PageTitle>
+  <section class="info">
+    <div class="wrap">
+      <dl class="rows">
+        {parts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+</Layout>

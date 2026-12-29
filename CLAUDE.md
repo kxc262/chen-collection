@@ -28,7 +28,7 @@ The approved homepage is the airport signs design in `design/home.html`. Build f
 
 - Colors: sign yellow #FFC91F, black #17181A, white #FFFFFF, light grey #F1F2F3 for the lower section, #D6D7DA for quiet text on black, and #1656C4 for focus outlines on yellow.
 - Type: Overpass only, in weights 400, 600, 700, and 800. Self-host it with the Fontsource package. Do not load Google Fonts, since that sends every visitor's IP address to Google.
-- Layout: black header bar, one large question, six tap tiles, the black request panel, three short text blocks, and a black footer bar. Keep it to one page for now, with each section as its own component.
+- Layout: the homepage has a black header bar, one large question, six tap tiles, the black request panel, four numbered steps, a sample quote, and a black footer bar. Services, Cost, About, Questions, and Privacy are separate pages that share the same header, footer, and stylesheet.
 - Tiles: native checkboxes inside the form. A picked tile turns black with yellow text. Nothing is picked when the page loads.
 - Sentence: the yellow line in the request panel rewrites itself as tiles are picked, such as "I need a cruise and flights." It is announced to screen readers with `aria-live="polite"`.
 - Keep the visible focus outlines, the large tap targets, and the form labels from the reference. The page must work at 390px wide with no sideways scroll.

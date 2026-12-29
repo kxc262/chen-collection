@@ -1,0 +1,56 @@
+---
+// Made-up numbers. The total is fare plus taxes, and the final payment is the
+// total minus the deposit. Keep them adding up if you change one.
+const facts = [
+  ['Cruise fare', '$2,180'],
+  ['Taxes and port fees', '$312'],
+  ['Total for two people', '$2,492'],
+];
+const extras = [
+  ['Gratuities', 'About $252'],
+  ['Wi-Fi, drinks, and excursions', 'Your choice'],
+];
+const dates = [
+  ['Deposit today', '$500'],
+  ['Final payment, 90 days before sailing', '$1,992'],
+];
+const others = [
+  ['Inside cabin', '$1,864'],
+  ['Suite', '$4,310'],
+];
+const groups = [
+  { title: 'Full price', rows: facts },
+  { title: 'Likely extras', rows: extras },
+  { title: 'When you pay', rows: dates },
+  { title: 'Other options', rows: others },
+];
+---
+<section class="sample">
+  <div class="wrap stack">
+    <div>
+      <h2>What I send you</h2>
+      <p class="lead">This is an example with made-up numbers. A real one has your dates and current prices.</p>
+    </div>
+    <div class="pass">
+      <div class="pass-main">
+        <p class="pass-title">Balcony cabin</p>
+        <p>7-night Caribbean cruise for two</p>
+        <dl>
+          {groups.map(({ title, rows }) => (
+            <div class="group">
+              <dt>{title}</dt>
+              {rows.map(([label, value]) => (
+                <dd><span>{label}</span><b>{value}</b></dd>
+              ))}
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="pass-stub">
+        <p class="pass-title">The one I would pick</p>
+        <p>The balcony costs $628 more than the inside cabin. You said you want coffee outside every morning, so I would pay for it.</p>
+        <p>You can cancel and get your deposit back until final payment.</p>
+      </div>
+    </div>
+  </div>
+</section>

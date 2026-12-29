@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chen Collection</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{--yellow:#FFC91F;--black:#17181A;--white:#FFFFFF;--grey:#F1F2F3;--quiet:#D6D7DA;--focus:#1656C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--yellow);color:var(--black);font-family:'Overpass',system-ui,sans-serif;font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased}
+p,h1,h2{margin:0}
+a{color:var(--black)}a:hover{color:#4A4B4E}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,5vw,64px)}
+.bar{background:var(--black);color:var(--white)}
+.bar .wrap{padding-block:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px}
+.name{font-weight:800;font-size:20px;padding:10px 0}
+.bar a{color:var(--yellow);font-weight:600;font-size:17px;padding:10px 0}
+.bar a:hover{color:var(--white)}
+main.wrap{padding-block:clamp(36px,5vw,72px) clamp(56px,7vw,96px)}
+h1{font-weight:800;font-size:clamp(48px,8.4vw,120px);line-height:.98;letter-spacing:-.035em}
+.intro{margin-top:20px;max-width:640px;font-size:21px}
+fieldset{margin:40px 0 0;padding:0;border:0;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:36px;min-height:168px;padding:18px;border:4px solid var(--black);border-radius:8px;background:var(--yellow);color:var(--black);font-weight:700;font-size:23px;line-height:1.1;cursor:pointer}
+.tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tile:has(input:checked){background:var(--black);color:var(--yellow)}
+.tile:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.tile svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.panel{margin-top:12px;background:var(--black);color:var(--white);border-radius:8px;padding:clamp(24px,4vw,48px)}
+.sentence{font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.2;letter-spacing:-.015em;color:var(--yellow)}
+.fields{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-weight:600;font-size:17px}
+.field input{height:54px;width:100%;padding:0 14px;border:0;border-radius:4px;background:var(--white);color:var(--black);font:inherit}
+.panel input:focus-visible,.panel button:focus-visible{outline-color:var(--white)}
+.send{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.send button{min-height:58px;padding:0 36px;border:0;border-radius:4px;background:var(--yellow);color:var(--black);font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+.send p{font-size:17px;color:var(--quiet);max-width:460px}
+.info{background:var(--grey)}
+.info .wrap{padding-block:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:48px 56px}
+h2{font-weight:800;font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.info p{margin-top:16px}
+footer.bar{color:var(--quiet)}
+footer.bar .wrap{padding-block:30px;gap:8px 40px;font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+<p class="name">The Chen Collection</p>
+<a href="mailto:kevin@thechencollection.com">kevin@thechencollection.com</a>
+</div></header>
+
+<main class="wrap">
+<h1>What do you need?</h1>
+<p class="intro">I am Kevin Chen. I book travel for friends, family, and the people they send me. Tap everything that applies.</p>
+
+<form id="request" action="mailto:kevin@thechencollection.com" method="post" enctype="text/plain">
+<fieldset>
+<legend class="sr">What do you need?</legend>
+<div class="tiles">
+<label class="tile"><input type="checkbox" name="need" value="Cruise" data-phrase="a cruise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-3 6H6zM6 14V9h12v5M9 9V5h6v4M9 12h.01M12 12h.01M15 12h.01"/></svg><span>Cruise</span></label>
+<label class="tile"><input type="checkbox" name="need" value="Flight" data-phrase="flights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 0 1.5 1.200 1.500 2.500v4.500l7.500 4.500v2l-7.500-2v4.500l2.500 1.500v1.500l-4-1-4 1v-1.500l2.500-1.500V14L3 16v-2l7.500-4.500V5c0-1.300.5-2.500 1.500-2.500z"/></svg><span>Flight</span></label>
+<label class="tile"><input type="checkbox" name="need" value="Hotel" data-phrase="a hotel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6M7 13.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Hotel</span></label>
+<label class="tile"><input type="checkbox" name="need" value="Rental car" data-phrase="a rental car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v3M18 16v3M7.500 14h.01M16.500 14h.01"/></svg><span>Rental car</span></label>
+<label class="tile"><input type="checkbox" name="need" value="Airport ride" data-phrase="a ride from the airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V7h14l5 5v5zM2 12h19M9 7v5M16 7v5M6.500 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16.500 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Airport ride</span></label>
+<label class="tile"><input type="checkbox" name="need" value="Group trip" data-phrase="help with a group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M4.500 11a2 2 0 1 0 0-4M19.500 11a2 2 0 1 1 0-4M2 18v-1a3 3 0 0 1 2-3M22 18v-1a3 3 0 0 0-2-3"/></svg><span>Group trip</span></label>
+</div>
+</fieldset>
+
+<div class="panel">
+<p class="sentence" id="sentence" aria-live="polite">I am not sure yet. Help me figure it out.</p>
+<div class="fields">
+<div class="field"><label for="g-where">Going to</label><input id="g-where" name="where" type="text" placeholder="Somewhere warm"></div>
+<div class="field"><label for="g-when">Dates or month</label><input id="g-when" name="when" type="text"></div>
+<div class="field"><label for="g-n">Number of people</label><input id="g-n" name="people" type="number" min="1"></div>
+<div class="field"><label for="g-ref">Who sent you?</label><input id="g-ref" name="referrer" type="text"></div>
+<div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div class="send">
+<button type="submit">Send to Kevin</button>
+<p>This opens an email with your answers filled in. I reply within [response time].</p>
+</div>
+</div>
+</form>
+</main>
+
+<section class="info"><div class="wrap">
+<div><h2>What happens next</h2><p>I send two or three options with the full price and say which one I would pick. Once you choose, I book it and keep track of the payment deadlines.</p></div>
+<div><h2>What it costs</h2><p>The cruise line or hotel pays me. For most cruises, you pay the same as booking direct. My planning fee is [your fee, or none].</p></div>
+<div><h2>If the price drops</h2><p>If a cruise fare drops before your final payment, I ask for the lower price. If a hotel is cheaper direct, I tell you to book it there.</p></div>
+</div></section>
+
+<footer class="bar"><div class="wrap">
+<p>The Chen Collection LLC</p>
+<p>[Legato affiliation and seller-of-travel disclosures]</p>
+</div></footer>
+
+<script>
+const form = document.getElementById('request');
+const sentence = document.getElementById('sentence');
+const picked = () => [...form.querySelectorAll('input[name="need"]:checked')];
+
+function describe() {
+  const n = picked().map((box) => box.dataset.phrase);
+  if (!n.length) return 'I am not sure yet. Help me figure it out.';
+  const list = n.length === 1 ? n[0] : n.length === 2 ? n.join(' and ') : n.slice(0, -1).join(', ') + ', and ' + n[n.length - 1];
+  return 'I need ' + list + '.';
+}
+const update = () => { sentence.textContent = describe(); };
+form.addEventListener('change', update);
+update();
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const v = (name) => form.elements[name].value.trim() || '(blank)';
+  const body = [describe(), '', 'Going to: ' + v('where'), 'Dates or month: ' + v('when'), 'Number of people: ' + v('people'), 'Who sent me: ' + v('referrer'), 'Name: ' + v('name'), 'Email: ' + v('email')].join('\r\n');
+  location.href = 'mailto:kevin@thechencollection.com?subject=' + encodeURIComponent('Trip request from ' + v('name')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

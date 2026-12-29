@@ -1,0 +1,211 @@
+:root {
+  --yellow: #FFC91F;
+  --black: #17181A;
+  --white: #FFFFFF;
+  --grey: #F1F2F3;
+  --quiet: #D6D7DA;
+  --focus: #1656C4;
+}
+
+/* Base */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: 'Overpass', system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+p, h1, h2 { margin: 0; }
+
+a { color: var(--black); }
+a:hover { color: #4A4B4E; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The blue outline is hard to see on black. */
+.bar a:focus-visible,
+.panel input:focus-visible,
+.panel button:focus-visible { outline-color: var(--white); }
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 5vw, 64px);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header and footer bars */
+
+.bar { background: var(--black); color: var(--white); }
+
+.bar .wrap {
+  padding-block: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+}
+
+.name { font-weight: 800; font-size: 20px; padding: 10px 0; }
+
+.bar a { color: var(--yellow); font-weight: 600; font-size: 17px; padding: 10px 0; }
+.bar a:hover { color: var(--white); }
+
+footer.bar { color: var(--quiet); }
+footer.bar .wrap { padding-block: 30px; gap: 8px 40px; font-size: 16px; }
+
+/* Question */
+
+.ask { padding-block: clamp(36px, 5vw, 72px) clamp(56px, 7vw, 96px); }
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(48px, 8.4vw, 120px);
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+
+.intro { margin-top: 20px; max-width: 640px; font-size: 21px; }
+
+/* Tiles */
+
+fieldset { margin: 40px 0 0; padding: 0; border: 0; min-width: 0; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 12px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 168px;
+  padding: 18px;
+  border: 4px solid var(--black);
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+/* The checkbox covers the whole tile, so the whole tile is the tap target. */
+.tile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tile:has(input:checked) { background: var(--black); color: var(--yellow); }
+.tile:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.tile svg {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Request panel */
+
+.panel {
+  margin-top: 12px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 8px;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.sentence {
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--yellow);
+}
+
+.fields {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-weight: 600; font-size: 17px; }
+
+.field input {
+  height: 54px;
+  width: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+
+.send { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+
+.send button {
+  min-height: 58px;
+  padding: 0 36px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--black);
+  font: inherit;
+  font-weight: 800;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.send p { font-size: 17px; color: var(--quiet); max-width: 460px; }
+
+/* Three text blocks */
+
+.info { background: var(--grey); }
+
+.info .wrap {
+  padding-block: clamp(56px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 48px 56px;
+}
+
+h2 { font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+.info p { margin-top: 16px; }

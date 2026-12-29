@@ -1,0 +1,12 @@
+---
+import { name, email } from '../site.js';
+
+// The email_off comments below stop Cloudflare from replacing the address
+// with one that needs JavaScript to read.
+---
+<header class="bar">
+  <div class="wrap">
+    <p class="name">{name}</p>
+    <!--email_off--><a href={`mailto:${email}`}>{email}</a><!--/email_off-->
+  </div>
+</header>

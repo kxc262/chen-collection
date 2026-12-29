@@ -1,13 +1,15 @@
 ---
 import { name, pages } from '../site.js';
+const current = (href) => (Astro.url.pathname === href ? 'page' : undefined);
 ---
 <header class="bar">
   <div class="wrap">
     <a class="name" href="/">{name}</a>
     <nav aria-label="Main">
-      {pages.map(({ href, label }) => (
-        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
-      ))}
+      <div class="links">
+        {pages.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      </div>
+      <a class="cta" href="/request/" aria-current={current('/request/')}>Request</a>
     </nav>
   </div>
 </header>

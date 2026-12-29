@@ -1,15 +1,19 @@
+import { southernCaribbeanNotes } from './content.js';
+
+// With no offers, the Destinations page has no offers section.
 // An offer leaves the site by itself after its last booking day.
 // `price` has to be the total, with taxes and mandatory fees.
-// `ends` is the last day to book, as YYYY-MM-DD. Leave it empty only for a draft.
-export const offers = [
-  {
-    title: '[Offer name]',
-    supplier: '[Cruise line or hotel]',
-    detail: '[What is included, who qualifies, and the travel dates.]',
-    price: '[Total price, with taxes and fees]',
-    ends: '',
-  },
-];
+// `ends` is the last day to book, as YYYY-MM-DD.
+//
+// This example is made up:
+// {
+//   title: 'Balcony cabin sale',
+//   supplier: 'Example Cruise Line',
+//   detail: 'A 7-night Southern Caribbean cruise from San Juan on March 6, 2027. New bookings only.',
+//   price: '$2,492 for two people',
+//   ends: '2027-01-31',
+// },
+export const offers = [];
 
 export const destination = {
   name: 'Southern Caribbean by ship',
@@ -27,5 +31,5 @@ export const destination = {
     { name: 'Barbados', text: 'Carlisle Bay has shipwrecks and sea turtles in shallow water near the port.' },
     { name: 'Antigua', text: "Nelson's Dockyard is a restored naval yard, with hiking trails above the harbor." },
   ],
-  note: '[What you did there, what you would repeat, and what you would skip.]',
+  note: southernCaribbeanNotes,
 };

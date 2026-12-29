@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Closing from '../components/Closing.astro';
+import { photo, responseTime, tripsTaken, whyIStarted } from '../content.js';
 ---
 <Layout
   title="About - The Chen Collection"
@@ -9,14 +10,14 @@ import Closing from '../components/Closing.astro';
 >
   <PageTitle title="I am Kevin">I book travel for friends, family, and the people they send me.</PageTitle>
   <section class="info">
-    <div class="wrap about">
-      <div class="photo"><p>[Your photo]</p></div>
+    <div class:list={['wrap', 'about', { 'with-photo': photo }]}>
+      {photo && <img class="photo" src={photo} alt="Kevin Chen" />}
       <div>
-        <h2>Why I do this</h2>
-        <p>[Two or three sentences on how you started booking trips for people.]</p>
-        <p>[Trips you have taken yourself and what you learned from them.]</p>
+        {(whyIStarted || tripsTaken) && <h2>Why I do this</h2>}
+        {whyIStarted && <p>{whyIStarted}</p>}
+        {tripsTaken && <p>{tripsTaken}</p>}
         <h2>How I work</h2>
-        <p>I have a full-time job, so I am not at a desk all day. I reply within [response time].</p>
+        <p>I have a full-time job, so I am not at a desk all day.{responseTime && ` I reply within ${responseTime}.`}</p>
         <p>The Chen Collection is my company. I book through Legato, a host agency that connects independent agents with suppliers.</p>
         <h2>When to book it yourself</h2>
         <p>If booking direct is the better deal, I will tell you. A member rate or a points booking often has to come from your own account.</p>

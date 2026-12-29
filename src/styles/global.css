@@ -18,10 +18,16 @@ body {
   font-family: 'Overpass', system-ui, sans-serif;
   font-size: 19px;
   line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   -webkit-font-smoothing: antialiased;
 }
 
 p, h1, h2, h3, ul, ol, dl, dd { margin: 0; }
+
+/* Keeps the footer at the bottom of a short page. */
+main { flex: 1; }
 
 a { color: var(--black); }
 a:hover { color: #4A4B4E; }
@@ -30,7 +36,8 @@ a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
-input:focus-visible {
+input:focus-visible,
+input[type="date"]:focus-within {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -73,13 +80,34 @@ input:focus-visible {
 .bar a:hover { color: var(--white); }
 .bar a.name { color: var(--white); font-weight: 800; font-size: 20px; text-decoration: none; }
 
-nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
-nav a { text-decoration: none; border-bottom: 3px solid transparent; }
-@media (max-width: 639px) {
-  nav { width: 100%; justify-content: space-between; gap: 0 8px; }
-  .bar nav a { font-size: clamp(14px, 4vw, 16px); }
+nav { display: flex; align-items: center; gap: 32px; }
+.links { display: flex; gap: 0 28px; }
+.links a { text-decoration: none; border-bottom: 3px solid transparent; }
+.links a[aria-current] { border-bottom-color: var(--yellow); }
+
+.bar a.cta {
+  padding: 7px 18px;
+  border: 3px solid var(--yellow);
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 800;
+  text-decoration: none;
 }
-nav a[aria-current] { border-bottom-color: var(--yellow); }
+.bar a.cta:hover { border-color: var(--white); background: var(--white); }
+/* The current page looks like a picked tile. */
+.bar a.cta[aria-current] { background: var(--black); color: var(--yellow); }
+
+/* The name and the button share the first line, and the links go below. */
+@media (max-width: 959px) {
+  .bar .wrap { column-gap: 12px; }
+  nav { display: contents; }
+  .links { order: 1; width: 100%; }
+}
+@media (max-width: 639px) {
+  .links { justify-content: space-between; gap: 0 8px; }
+  .bar .links a { font-size: clamp(14px, 4vw, 16px); }
+}
 
 footer.bar { color: var(--quiet); }
 footer.bar .wrap { padding-block: 30px; display: block; font-size: 16px; }
@@ -216,6 +244,10 @@ fieldset { margin: 40px 0 0; padding: 0; border: 0; min-width: 0; }
 
 .request { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 .request fieldset { margin: 0; }
+/* Counted here so the numbers have no gap when the trip section is hidden. */
+.request { counter-reset: step; }
+.request fieldset { counter-increment: step; }
+.request .gate::before { content: counter(step); }
 .request legend { display: flex; align-items: center; gap: 18px; padding: 0; font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
 .request .panel { margin: 0; }
 [hidden] { display: none !important; }
@@ -350,10 +382,11 @@ h3 { font-weight: 700; font-size: 21px; line-height: 1.25; }
 /* About */
 
 .about { display: grid; gap: 40px 64px; }
-@media (min-width: 860px) { .about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+.about > div { max-width: 720px; }
+@media (min-width: 860px) { .with-photo { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
 .about p { margin-top: 14px; }
 .about p + h2 { margin-top: 40px; }
-.photo { display: grid; place-items: center; aspect-ratio: 4 / 5; max-height: 560px; width: 100%; border: 4px solid var(--black); border-radius: 8px; }
+.photo { display: block; aspect-ratio: 4 / 5; max-height: 560px; width: 100%; object-fit: cover; border: 4px solid var(--black); border-radius: 8px; }
 
 /* Closing sign */
 
@@ -370,3 +403,4 @@ h3 { font-weight: 700; font-size: 21px; line-height: 1.25; }
   text-decoration: none;
 }
 .closing svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.closing + .closing a { border-top: 4px solid var(--black); }

@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Closing from '../components/Closing.astro';
+---
+<Layout
+  title="Page not found - The Chen Collection"
+  description="There is no page at this address."
+  noindex
+>
+  <PageTitle title="Page not found">There is no page at this address. The link may be old or mistyped.</PageTitle>
+  <Closing href="/" label="Go to the homepage" />
+  <Closing />
+</Layout>

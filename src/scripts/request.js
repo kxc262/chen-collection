@@ -12,8 +12,11 @@ function update() {
   if (sentence.textContent !== text) sentence.textContent = text;
   const picked = boxes.filter((box) => box.checked);
   trip.hidden = picked.length === 1 && picked[0].value === 'Question';
+  // Otherwise a mistake in the hidden section would block Send without a message.
+  trip.disabled = trip.hidden;
   ages.hidden = !(Number(kids.value) > 0);
-  end.min = start.value;
+  // Setting `min` again would clear a date that someone is still typing.
+  if (end.min !== start.value) end.min = start.value;
 }
 
 // The homepage passes its picks in the address, such as /request/?need=Cruise.

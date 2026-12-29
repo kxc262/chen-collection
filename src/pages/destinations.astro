@@ -7,7 +7,7 @@ const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { mont
 ---
 <Layout
   title="Destinations - The Chen Collection"
-  description="The Southern Caribbean by ship, island by island, plus offers that are open now."
+  description={`The Southern Caribbean by ship, island by island${offers.length ? ', plus offers that are open now' : ''}.`}
 >
   <PageTitle title={destination.name}>{destination.intro}</PageTitle>
   <section class="board">
@@ -24,7 +24,7 @@ const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { mont
       <h2>Before you pick dates</h2>
       <dl class="rows">
         {destination.facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-        <div><dt>From my trip</dt><dd>{destination.note}</dd></div>
+        {destination.note && <div><dt>From my trip</dt><dd>{destination.note}</dd></div>}
       </dl>
     </div>
   </section>
@@ -37,12 +37,12 @@ const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { mont
         </div>
         <ul class="offers">
           {offers.map((o) => (
-            <li data-ends={o.ends || undefined}>
+            <li data-ends={o.ends}>
               <h3>{o.title}</h3>
               <p>{o.supplier}</p>
               <p>{o.detail}</p>
               <p class="price">{o.price}</p>
-              <p>Book by {o.ends ? day(o.ends) : '[last day to book]'}</p>
+              {o.ends && <p>Book by {day(o.ends)}</p>}
             </li>
           ))}
         </ul>

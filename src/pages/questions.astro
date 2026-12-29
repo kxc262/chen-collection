@@ -2,12 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Closing from '../components/Closing.astro';
+import { midTripContact } from '../content.js';
 const questions = [
   ['Is it cheaper to book direct?', 'Sometimes. Some member rates and app offers are only sold direct. If I see a better deal there, I will tell you.'],
   ['Who do I pay?', 'The supplier or Legato charges your card. I never charge it myself.'],
   ['Can you use my points?', 'Points usually have to be booked from your own account. Tell me what you have, and I will tell you whether points or cash looks better.'],
   ['Can you help with a trip I already booked?', 'It depends on the supplier and how long ago you booked. Send me the company and the booking date, and I will find out.'],
-  ['What if something goes wrong during the trip?', '[Your mid-trip contact plan, including who to call when you cannot answer.] If a flight is canceled, start with the airline, since it can rebook you the fastest.'],
+  ['What if something goes wrong during the trip?', [midTripContact, 'If a flight is canceled, start with the airline, since it can rebook you the fastest.'].filter(Boolean).join(' ')],
   ['Should I buy travel insurance?', 'Get a quote for every trip, especially if part of it is nonrefundable or outside the United States. Ask your health plan what it covers abroad. The insurer has to answer questions about what a policy covers.'],
   ['What should I leave out of an email?', 'Do not email passport numbers or card numbers. I will send you a secure way to enter them when it is time to book.'],
 ];

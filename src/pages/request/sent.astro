@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Closing from '../../components/Closing.astro';
+import { responseTime } from '../../content.js';
+const title = 'Your request was sent.';
+---
+<Layout
+  title="Request sent - The Chen Collection"
+  description="Your request was sent to Kevin Chen."
+  noindex
+>
+  {responseTime ? <PageTitle title={title}>I reply within {responseTime}.</PageTitle> : <PageTitle title={title} />}
+  <Closing href="/" label="Go to the homepage" />
+</Layout>

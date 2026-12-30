@@ -4,6 +4,10 @@ const sentence = document.getElementById('sentence');
 const trip = document.getElementById('trip');
 const ages = document.getElementById('ages');
 const { start, end, kids } = form.elements;
+let sending = false;
+const problem = document.getElementById('problem');
+const button = form.querySelector('button');
+const buttonText = button.textContent;
 const boxes = [...form.querySelectorAll('input[name="need"]')];
 
 function update() {
@@ -15,8 +19,15 @@ function update() {
   // Otherwise a mistake in the hidden section would block Send without a message.
   trip.disabled = trip.hidden;
   ages.hidden = !(Number(kids.value) > 0);
+  // A hidden answer is not sent.
+  form.elements.ages.disabled = ages.hidden;
   // Setting `min` again would clear a date that someone is still typing.
   if (end.min !== start.value) end.min = start.value;
+}
+
+function setSending(value) {
+  sending = value;
+  button.textContent = value ? 'Sending' : buttonText;
 }
 
 // The homepage passes its picks in the address, such as /request/?need=Cruise.
@@ -25,41 +36,37 @@ for (const box of boxes) if (wanted.includes(box.value)) box.checked = true;
 
 form.addEventListener('input', update);
 // The browser can restore earlier answers after a reload or the back button.
-window.addEventListener('pageshow', update);
+window.addEventListener('pageshow', () => {
+  update();
+  setSending(false);
+});
 update();
 
-const day = (value) => value && new Date(`${value}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+// The page stays put until the email is accepted, so a failure loses no answers.
+// Without this script, the browser sends the same form to the same address.
+async function send() {
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+      signal: AbortSignal.timeout?.(30000),
+    });
+    const { ok, problem } = await response.json();
+    return ok === true ? null : `Your request was not sent. ${problem ?? ''}`;
+  } catch {
+    return 'I could not confirm that your request was sent.';
+  }
+}
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const answer = (field) => form.elements[field].value.trim();
-  const line = (label, value) => value && `${label}: ${value}`;
-  const group = (title, lines) => {
-    const filled = lines.filter(Boolean);
-    return filled.length ? [title, ...filled, ''] : [];
-  };
-  const body = [
-    describe(form),
-    '',
-    ...(trip.hidden ? [] : group('THE TRIP', [
-      line('Leaving from', answer('from')),
-      line('Going to', answer('where')),
-      line('First day', day(answer('start'))),
-      line('Last day', day(answer('end'))),
-      line('Can dates move', answer('flex')),
-      line('Adults', answer('adults')),
-      line('Children', answer('kids')),
-      !ages.hidden && line('Ages', answer('ages')),
-      line('Budget', answer('budget')),
-    ])),
-    ...group('ABOUT ME', [
-      line('Name', answer('name')),
-      line('Email', answer('email')),
-      line('State', answer('state')),
-      line('Who sent me', answer('referrer')),
-    ]),
-    ...group('NOTES', [answer('notes')]),
-  ].join('\r\n');
-  const subject = `${trip.hidden ? 'Question' : 'Trip request'} from ${answer('name')}`;
-  location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (sending) return;
+  setSending(true);
+  problem.hidden = true;
+  const message = await send();
+  if (!message) return location.assign('/request/sent/');
+  problem.firstElementChild.textContent = message;
+  problem.hidden = false;
+  setSending(false);
 });

@@ -2,10 +2,45 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "chen-collection",
   "compatibility_date": "2026-12-29",
+  // Only handles the Request form. Every other address is a static file.
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
-  // `wrangler preview` fails without this block, even when it is empty.
-  "previews": {}
+  // Cloudflare refuses any other sender or recipient.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "kevin@thechencollection.com",
+      "allowed_sender_addresses": ["requests@thechencollection.com"]
+    }
+  ],
+  // Five requests per minute from one IP address.
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Keeps the one line the Worker writes for each request. The automatic logs
+  // would add details about each visitor.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  },
+  // Previews do not copy the settings above, so they are repeated here.
+  // PREVIEW adds "[Preview]" to the subject.
+  "previews": {
+    "vars": { "PREVIEW": "true" },
+    "send_email": [
+      {
+        "name": "EMAIL",
+        "destination_address": "kevin@thechencollection.com",
+        "allowed_sender_addresses": ["requests@thechencollection.com"]
+      }
+    ],
+    "ratelimits": [
+      { "name": "LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+    ]
+  }
 }

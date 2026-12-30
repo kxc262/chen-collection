@@ -237,6 +237,9 @@ fieldset { margin: 40px 0 0; padding: 0; border: 0; min-width: 0; }
 .send p { font-size: 17px; color: var(--quiet); max-width: 520px; }
 .send p a { color: var(--yellow); overflow-wrap: anywhere; }
 
+.problem { margin-top: 28px; padding: 16px 20px; border-radius: 4px; background: var(--white); color: var(--black); font-weight: 600; overflow-wrap: anywhere; }
+.panel .problem a:focus-visible { outline-color: var(--focus); }
+
 /* The homepage panel only passes the picks along. */
 .start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
 

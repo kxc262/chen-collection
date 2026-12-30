@@ -16,8 +16,8 @@ Business site for The Chen Collection LLC, Kevin Chen's travel advisory business
 
 ## Stack
 
-- Astro with static output and no client-side framework. The only JavaScript is the small script for the sentence and the email draft. Everything else has to work without it.
-- Cloudflare Workers with static assets, deployed by Cloudflare Workers Builds from this repo. There is no Worker script. The build output in `dist/` is the whole site.
+- Astro with static output and no client-side framework. The only JavaScript on the pages is the small scripts for the sentence, the date fields, the offers, and sending the form. Everything has to work without them.
+- Cloudflare Workers with static assets, deployed by Cloudflare Workers Builds from this repo. Every page is a static file from `dist/`. The only Worker script is in `worker/`, and it only handles `POST /api/request` for the Request form.
 - `wrangler.jsonc` with `"name": "chen-collection"` and `assets.directory` set to `./dist`. Set `compatibility_date` to the day you create the file.
 - Node 24 is installed on this machine.
 - Put the Cloudflare build settings in the first pull request description so Kevin can enter them: build command `npm run build`, deploy command `npx wrangler deploy`, and preview command `npx wrangler preview`. Cloudflare posts a preview URL on the pull request only when the preview command is `npx wrangler preview`.
@@ -40,7 +40,7 @@ The approved homepage is the airport signs design in `design/home.html`. Build f
 - No visitor should ever see square brackets. Kevin's answers live in `src/content.js`, with `null` for anything missing. When a value is `null`, leave out the sentence, row, or section that needs it, and do not write a substitute. `npm run build` fails if a page shows square brackets.
 - Do not invent fees, response times, or disclosures.
 - The footer states the Legato affiliation and seller-of-travel disclosures. Legato has not approved the wording yet.
-- The Send button opens an email to kevin@thechencollection.com with the answers filled in, as the reference does. Do not replace it with a form service or a Worker until Kevin decides on one.
+- The Send button posts the form to `/api/request`. The Worker checks the answers and emails them to kevin@thechencollection.com through Cloudflare Email Sending. It needs no API key. It never stores a request, and it never logs an answer. The choices and length limits are in `src/form.js`, and the states that need a check with Legato are in `src/content.js`.
 - Keep this site about the travel business only.
 
 ## Search basics
@@ -52,10 +52,11 @@ The approved homepage is the airport signs design in `design/home.html`. Build f
 
 Add these through a `_headers` file in `public/`, and confirm current Workers static assets support with the Cloudflare skill first:
 
-- A Content-Security-Policy that allows only this site's own scripts, styles, fonts, and images. Allow `mailto:` in `form-action`. Keep the script as a separate file, since Astro can inline small scripts and the policy would block them. If Astro's output needs inline styles, adjust the policy and say so in the pull request.
+- A Content-Security-Policy that allows only this site's own scripts, styles, fonts, and images. Keep the script as a separate file, since Astro can inline small scripts and the policy would block them. If Astro's output needs inline styles, adjust the policy and say so in the pull request.
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - A Permissions-Policy that turns off camera, microphone, and geolocation.
+- `_headers` does not cover Worker responses. The same headers are in `worker/index.js`, and a test fails if the two differ.
 
 ## Writing copy
 

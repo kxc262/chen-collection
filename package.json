@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-pages.js",
+    "test": "node --test",
+    "build": "npm test && astro build && node scripts/check-pages.js",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -25,5 +25,9 @@ export const photo = null;
 // would skip. Full sentences.
 export const southernCaribbeanNotes = null;
 
+// A request from one of these states starts with a reminder to check with Legato
+// before booking. Spell each state the way the form does.
+export const statesToCheckWithLegato = ['Florida', 'Hawaii', 'Iowa'];
+
 // Legato has not approved the footer wording, address, or phone number yet.
 // That text is in src/components/Footer.astro.
